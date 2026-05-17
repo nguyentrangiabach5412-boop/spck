@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduManage - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-slate-900 font-display">
+<div class="relative flex min-h-screen w-full flex-row overflow-x-hidden">
+<!-- Sidebar Navigation -->
+<aside class="flex h-screen w-72 flex-col justify-between border-r border-slate-200 bg-white p-4 shrink-0">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary h-10 w-10 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 text-base font-bold leading-none">EduManage</h1>
+<p class="text-slate-500 text-xs font-normal">Admin Portal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">book_5</span>
+<p class="text-sm font-medium">Subjects</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">bar_chart</span>
+<p class="text-sm font-medium">Statistics</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">calendar_today</span>
+<p class="text-sm font-medium">Schedule</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+<p class="text-sm font-medium">Logout</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto">
+<div class="max-w-5xl mx-auto py-10 px-8">
+<!-- Header -->
+<div class="mb-10">
+<h2 class="text-3xl font-black text-slate-900 tracking-tight">Settings</h2>
+<p class="text-slate-500 mt-1">Manage your personal information, notifications, and application preferences.</p>
+</div>
+<!-- User Profile Section -->
+<section class="bg-white rounded-xl border border-slate-200 overflow-hidden mb-8">
+<div class="p-6 border-b border-slate-100">
+<h3 class="text-lg font-bold text-slate-900">User Profile</h3>
+<p class="text-sm text-slate-500">This information will be displayed on your public profile.</p>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-6 mb-8">
+<div class="relative group">
+<div class="h-24 w-24 rounded-full bg-slate-200 overflow-hidden border-4 border-white shadow-sm" data-alt="Professional headshot of a male administrator" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0lKTsoxAyDMBNHaR6jKdY6Rwyf8ixm-TkjzvJS6MZ9T5f69WKJv3moOHrV5Jdl454Zx1xqCGBbMzPJoGWuRFUDDMUb__6Ck43mZtbhCj-sefJKqifrLeZ8zOFVnJSWoJFpzT3hsJCvcgoBc4U-M3pnh3mserJOX9EoAFFOkM1MmZOWlUxs28-0cGfIwuqaIK3gbjwxYOqpzLzOs3-_splfqCFbHGmL18EEfO6nycF7XTn9ThmfHxsN5pz9sIYlnmdsqXNGwemNtE'); background-size: cover;">
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full shadow-lg hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div>
+<h4 class="text-xl font-bold text-slate-900">Alex Johnson</h4>
+<p class="text-slate-500">Principal Administrator</p>
+<button class="mt-2 text-primary text-sm font-semibold hover:underline">Change Photo</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700">First Name</label>
+<input class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 bg-slate-50/50" type="text" value="Alex"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700">Last Name</label>
+<input class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 bg-slate-50/50" type="text" value="Johnson"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="text-sm font-semibold text-slate-700">Email Address</label>
+<input class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 bg-slate-50/50" type="email" value="alex.johnson@edumanage.edu"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-50 px-6 py-4 flex justify-end gap-3">
+<button class="px-4 py-2 text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">Discard</button>
+<button class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold shadow-sm hover:shadow-md transition-all">Save Profile</button>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Notifications Section -->
+<section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+<div class="p-6 border-b border-slate-100">
+<h3 class="text-lg font-bold text-slate-900">Notification Preferences</h3>
+<p class="text-sm text-slate-500">Control how you receive updates and alerts.</p>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-slate-400">mail</span>
+<div>
+<p class="text-sm font-semibold text-slate-900">Email Notifications</p>
+<p class="text-xs text-slate-500">Get daily summaries in your inbox</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-slate-400">notifications_active</span>
+<div>
+<p class="text-sm font-semibold text-slate-900">Push Notifications</p>
+<p class="text-xs text-slate-500">Alerts for urgent system events</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-slate-400">chat</span>
+<div>
+<p class="text-sm font-semibold text-slate-900">SMS Alerts</p>
+<p class="text-xs text-slate-500">Security and login verifications</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- System Preferences Section -->
+<section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+<div class="p-6 border-b border-slate-100">
+<h3 class="text-lg font-bold text-slate-900">System Preferences</h3>
+<p class="text-sm text-slate-500">Customize your workspace experience.</p>
+</div>
+<div class="p-6 space-y-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700">Language</label>
+<select class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 bg-slate-50/50">
+<option>English (United States)</option>
+<option>Spanish (ES)</option>
+<option>French (FR)</option>
+<option>German (DE)</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700">Timezone</label>
+<select class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 bg-slate-50/50">
+<option>(GMT-08:00) Pacific Time</option>
+<option>(GMT-05:00) Eastern Time</option>
+<option>(GMT+00:00) London</option>
+</select>
+</div>
+<div class="flex flex-col gap-3 pt-2">
+<p class="text-sm font-semibold text-slate-700">Appearance</p>
+<div class="flex gap-4">
+<button class="flex-1 border-2 border-primary bg-white p-3 rounded-lg flex flex-col items-center gap-2">
+<div class="w-full h-8 bg-slate-100 rounded border border-slate-200"></div>
+<span class="text-xs font-bold text-slate-900">Light</span>
+</button>
+<button class="flex-1 border-2 border-transparent bg-slate-900 p-3 rounded-lg flex flex-col items-center gap-2">
+<div class="w-full h-8 bg-slate-800 rounded border border-slate-700"></div>
+<span class="text-xs font-bold text-slate-300">Dark</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>

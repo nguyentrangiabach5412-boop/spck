@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+manage
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Analytics Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+        .chart-container { position: relative; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Side Navigation -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark">
+<div class="p-6 flex items-center gap-3"><div class="bg-primary rounded-lg p-2 text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-primary">EduManage</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Admin Portal</p>
+</div></div>
+<nav class="flex flex-col gap-1">
+  <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+    <span class="material-symbols-outlined text-[22px]">dashboard</span>
+    <span class="text-sm font-medium">Dashboard</span>
+  </a>
+
+  <a href="subject.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+    <span class="material-symbols-outlined text-[22px]">book</span>
+    <span class="text-sm font-medium">Subjects</span>
+  </a>
+
+  <a href="statistic.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+    <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+    <span class="text-sm font-medium">Statistics</span>
+  </a>
+
+  <a href="schedule.html" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white shadow-lg shadow-primary/20">
+    <span class="material-symbols-outlined text-[22px]">calendar_today</span>
+    <span class="text-sm font-medium">Schedule</span>
+  </a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-10 rounded-full bg-primary/20 bg-cover bg-center border-2 border-primary/30" data-alt="Professional portrait of a male student" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJ2P11eq5oMQDgBul1DjSjTSzMVbA9wz4F3eZnw_qUEHebaTimTJ3JDzGhbN9THqqpv1XxXBBUG0WFuQ6TFcJKu7ZkrjmV-DWgVPv0RLTvyUF26fHLOmBGN83GOpsOOP18AR3ndrVRM_4vNsQsaBtdhwmTAu13rjJpSuGNUXLRF66HrmQ16W395vCjqlKkLFYUclkso_gO62QkYVtb5b-mSEC7NSxC0P_dtIz6ZubFLfvI8-4tc9dsueYARSWixf_2zcWTO6b6LOw')"></div>
+<div class="overflow-hidden">
+<p class="text-sm font-semibold truncate">Alex Johnson</p>
+<p class="text-xs text-slate-500 truncate">ID: 2024-0892</p>
+</div>
+</div>
+<button onclick="window.location.href='login.html'"
+ class="w-full bg-primary text-white py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 hover:bg-primary/90">
+<span class="material-symbols-outlined text-sm">logout</span>
+                    Sign Out
+                </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- Header -->
+<header class="h-16 flex items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+<div class="flex-1 max-w-xl">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/50 outline-none" placeholder="Search analytics, courses, or events..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-10 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Page Title & Summary Cards -->
+<div class="flex flex-col gap-6">
+<div>
+<h2 class="text-3xl font-bold text-slate-900 dark:text-slate-100">Academic Analytics</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Real-time overview of your semester performance and engagement.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+<p class="text-sm font-medium text-slate-500 uppercase tracking-wider">Current GPA</p>
+<div class="flex items-end justify-between mt-2">
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white">3.85</h3>
+<span class="text-green-500 text-sm font-bold flex items-center bg-green-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> 0.2
+                                </span>
+</div>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+<div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+<p class="text-sm font-medium text-slate-500 uppercase tracking-wider">Attendance</p>
+<div class="flex items-end justify-between mt-2">
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white">94%</h3>
+<span class="text-primary text-sm font-bold bg-primary/10 px-2 py-0.5 rounded-full">Optimal</span>
+</div>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[94%]"></div>
+</div>
+</div>
+<div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+<p class="text-sm font-medium text-slate-500 uppercase tracking-wider">Total Credits</p>
+<div class="flex items-end justify-between mt-2">
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white">104</h3>
+<span class="text-slate-400 text-xs font-medium">/ 120 req.</span>
+</div>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[86%]"></div>
+</div>
+</div>
+<div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+<p class="text-sm font-medium text-slate-500 uppercase tracking-wider">Class Rank</p>
+<div class="flex items-end justify-between mt-2">
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white">#12</h3>
+<span class="text-slate-400 text-xs font-medium">Top 5%</span>
+</div>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[95%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Visualizations Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Semester Grade Trends (Line Chart Mockup) -->
+<div class="lg:col-span-2 p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-bold text-lg">Semester Grade Trends</h4>
+<select class="bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm px-3 py-1.5">
+<option>Year 2024</option>
+<option>Year 2023</option>
+</select>
+</div>
+<div class="h-64 flex items-end gap-1">
+<!-- SVG Representation of a line chart -->
+<div class="w-full h-full relative">
+<svg class="w-full h-full" viewbox="0 0 800 200">
+<path d="M0,150 Q100,100 200,120 T400,60 T600,80 T800,20" fill="none" stroke="#137fec" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="200" cy="120" fill="#137fec" r="5"></circle>
+<circle cx="400" cy="60" fill="#137fec" r="5"></circle>
+<circle cx="600" cy="80" fill="#137fec" r="5"></circle>
+<circle cx="800" cy="20" fill="#137fec" r="5"></circle>
+</svg>
+<div class="absolute inset-0 grid grid-cols-5 border-b border-l border-slate-200 dark:border-slate-800 pointer-events-none opacity-20">
+<div></div><div></div><div></div><div></div><div></div>
+</div>
+</div>
+</div>
+<div class="mt-4 flex justify-between px-2 text-xs text-slate-400 font-medium">
+<span>Fall 23</span>
+<span>Winter 23</span>
+<span>Spring 24</span>
+<span>Summer 24</span>
+<span>Fall 24</span>
+</div>
+</div>
+<!-- Attendance Percentage (Donut Chart Mockup) -->
+<div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center">
+<h4 class="font-bold text-lg w-full text-left mb-6">Attendance Distribution</h4>
+<div class="relative size-48">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-slate-100 dark:stroke-slate-800" cx="18" cy="18" fill="none" r="15.915" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="15.915" stroke-dasharray="94 100" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-bold">94%</span>
+<span class="text-xs text-slate-500 uppercase font-medium">Present</span>
+</div>
+</div> 
+<div class="mt-8 space-y-2 w-full">
+<div class="flex justify-between items-center text-sm">
+<span class="flex items-center gap-2"><span class="size-2 rounded-full bg-primary"></span> Present</span>
+<span class="font-bold">142 Days</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="flex items-center gap-2"><span class="size-2 rounded-full bg-slate-300"></span> Absent</span>
+<span class="font-bold">9 Days</span>
+</div>
+</div>
+</div>
+<!-- Subject-wise Performance (Bar Chart Mockup) -->
+<div class="lg:col-span-2 p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+<h4 class="font-bold text-lg mb-6">Subject Performance</h4>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-slate-700 dark:text-slate-300">Computer Science</span>
+<span class="font-bold text-primary">98%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[98%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-slate-700 dark:text-slate-300">Applied Mathematics</span>
+<span class="font-bold text-primary">85%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-slate-700 dark:text-slate-300">Organic Chemistry</span>
+<span class="font-bold text-primary">72%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+<div class="bg-primary/50 h-full w-[72%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-slate-700 dark:text-slate-300">Economics</span>
+<span class="font-bold text-primary">92%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Academic Standing Summary -->
+<div class="p-6 bg-primary text-white rounded-xl shadow-lg shadow-primary/20 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined">verified</span>
+<span class="font-semibold uppercase tracking-wider text-xs">Dean's List Status</span>
+</div>
+<h4 class="text-2xl font-bold leading-tight">Excellent Standing</h4>
+<p class="mt-4 text-primary-100/80 text-sm leading-relaxed">
+                                Your academic performance currently places you in the top 5% of your class. You have met all prerequisites for the Advanced Honors Program.
+                            </p>
+</div>
+<div class="mt-8 pt-8 border-t border-white/20">
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-primary bg-slate-200 flex items-center justify-center text-[10px] text-slate-900 font-bold" data-alt="Student profile icon 1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC8zCWguHq3Y40dggxvIJ7INb97JUYD-ZUFJxZGvFLNNGz298nUKAHMcdbcpLzQZkZ2s-Z4t562uDIAIOPZyXWjizOjgkqNbDNrgYdNyEeKzz9z-c-m0ZQrNa3BL4EJelpzNzwJMFn36WQV-nOQP3Cpsq-qLXvfV23ohmDt0kmoX6GOCOmjTI9buEySlN9_RARiFdHpTr3foIRet9ttulgeguMBzzJrNAFDcXkPm-X3j7cWxf0E2C_YaMgvVqxKbewUqGy3Vq-IX4w')"></div>
+<div class="size-8 rounded-full border-2 border-primary bg-slate-200 flex items-center justify-center text-[10px] text-slate-900 font-bold" data-alt="Student profile icon 2" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1bK16KdgD92LNebXWnZVtzm9zpBs3tNmqJdsnYY4VkpN2djdlTONNBBF83mCN6pZID15ZaFKL0e7c3HvuRKpVLgGNVIvkiHfL5H9VGfFFvrIHxBkPNLUEnhQG5y5Ih_XLMAZLCjG2tnApucavrQljEVlj6drEE7BLt4I6oPGGSKZ8qFbLviXxdpyund_vpK6lIRcOU9xBVpekmWoAV8TIR-3cftGTOYkjgnj5KdPzMG9CsmWWSf2tap2SwqAVJY0HYrQTZv9Uto0')"></div>
+<div class="size-8 rounded-full border-2 border-primary bg-slate-200 flex items-center justify-center text-[10px] text-slate-900 font-bold">JD</div>
+</div>
+<span class="text-xs font-medium">3 Mentors Endorsed</span>
+</div>
+<button class="w-full mt-6 bg-white text-primary font-bold py-3 rounded-lg hover:bg-slate-100 transition-colors">
+                                Apply for Scholarship
+                            </button>
+</div>
+</div>
+</div>
+<!-- Recent Activity/Log Table -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<h4 class="font-bold text-lg">Recent Assessment Performance</h4>
+<button class="text-primary text-sm font-semibold hover:underline">View All Assessments</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] tracking-widest font-bold">
+<tr>
+<th class="px-6 py-4">Assessment Name</th>
+<th class="px-6 py-4">Course</th>
+<th class="px-6 py-4">Score</th>
+<th class="px-6 py-4">Percentile</th>
+<th class="px-6 py-4">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="font-medium">Midterm Examination</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">CS302: Algorithms</td>
+<td class="px-6 py-4 font-bold">94/100</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full">
+<div class="bg-green-500 h-full w-[96%]"></div>
+</div>
+<span class="text-xs">Top 4%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+<span class="font-medium">Lab Assessment 04</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">MATH201: Discrete Math</td>
+<td class="px-6 py-4 font-bold">18/20</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full">
+<div class="bg-primary h-full w-[88%]"></div>
+</div>
+<span class="text-xs">Top 12%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">science</span>
+<span class="font-medium">Chemical Synthesis Project</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">CHEM401: Organic Chem</td>
+<td class="px-6 py-4 font-bold">-- / 50</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full"></div>
+<span class="text-xs">--</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-xs font-bold">Pending</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
+<script type="module" src="./statistics.js"></script>

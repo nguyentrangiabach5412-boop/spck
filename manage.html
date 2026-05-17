@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Subject Management | EduSystem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Side Navigation -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark">
+<div class="flex flex-col h-full p-6"><div class="bg-primary rounded-lg p-2 text-white"><span class="material-symbols-outlined">school</span></div><div><h1 class="text-xl font-bold tracking-tight text-primary">EduManage</h1><p class="text-xs text-slate-500 dark:text-slate-400">Admin Portal</p></div></div>
+<nav class="flex-1 space-y-2"><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white font-medium" href="#"><span class="material-symbols-outlined">book</span><span>Subjects</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#"><span class="material-symbols-outlined">monitoring</span><span>Statistics</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Schedule</span></a></nav>
+<div class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-2"><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#"><span class="material-symbols-outlined">settings</span><span>Settings</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Logout</span></a></div><div class="mt-auto pt-4"><p class="text-[10px] text-slate-400 flex items-center gap-1 group relative cursor-help"><span class="material-symbols-outlined text-xs">info</span> Dữ liệu được lưu tại local storage<span class="invisible group-hover:visible absolute bottom-full left-0 mb-2 w-48 bg-slate-800 text-white text-[10px] p-2 rounded shadow-lg">Dữ liệu của bạn được lưu trữ cục bộ trên trình duyệt này để bảo mật thông tin cá nhân.</span></p></div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark/50">
+<!-- Header -->
+<header class="flex items-center justify-between px-8 py-6 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+<div>
+<h2 class="text-3xl font-black tracking-tight">Subject Management</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage curriculum and academic schedules</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="pl-10 pr-4 py-2 bg-white dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-64 shadow-sm" placeholder="Search subjects..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg flex items-center gap-2 font-semibold text-sm transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-lg">add</span>
+                        Add New Subject
+                    </button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="px-8 pb-8">
+<!-- Filters/Stats (Optional addition for professional look) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-primary/5 shadow-sm">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Total Subjects</p>
+<h3 class="text-2xl font-black mt-1">42</h3>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-primary/5 shadow-sm">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Active</p>
+<h3 class="text-2xl font-black mt-1 text-emerald-500">38</h3>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-primary/5 shadow-sm">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Department</p>
+<h3 class="text-2xl font-black mt-1">Science</h3>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-primary/5 shadow-sm">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Term</p>
+<h3 class="text-2xl font-black mt-1">Fall 2024</h3>
+</div>
+</div>
+<!-- Subjects Table -->
+<div class="bg-white dark:bg-slate-800 rounded-xl border border-primary/5 shadow-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-900/50">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Subject Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Teacher</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Credits</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Schedule</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center font-bold">M</div>
+<div>
+<div class="font-bold text-slate-900 dark:text-slate-100">Mathematics</div>
+<div class="text-xs text-slate-500">MATH-101</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+<img alt="Teacher profile" class="w-full h-full object-cover" data-alt="Portrait of male teacher avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH0cRWaJwEY3LePdqiacPFSUKB4jIQRXVWz6Y9fdUCrsMaD5VwgAsGrDEc5nQkn0FVcvCNvpnqMKYt9XjHSHtJ2ggsIimATe-95EOpNcnIg3cYKoleIDFZ6jBSWn76pnocov22qEYSNZccxF04SQIcnSSyiXN6LKblPM-UYaeZIC5T0P1J-v6GYi6c9MwsCH2hp7rGDwqLKDNBOKcincliNq1CAGhga9q48cOSaZOr0ZzOpi56BCH6uREH09K2HRvLVFTz_P8Enxo"/>
+</div>
+<span class="text-sm font-medium">Dr. Aris Thorne</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-xs">4</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-medium">Mon / Wed</span>
+<span class="text-xs text-slate-500">09:00 AM - 10:30 AM</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                                            Active
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors rounded-lg hover:bg-primary/10" title="Edit">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 transition-colors rounded-lg hover:bg-red-500/10" title="Delete">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center font-bold">P</div>
+<div>
+<div class="font-bold text-slate-900 dark:text-slate-100">Physics II</div>
+<div class="text-xs text-slate-500">PHYS-202</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+<img alt="Teacher profile" class="w-full h-full object-cover" data-alt="Portrait of female teacher avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP_8Yv4fh-L1CZTqh2TtuyooDX1NHW4EA_GAIzwDxaZauHsYPFkGlEGV4u3MlybK5Ou_AwCCCtcKqIsIighd7GRnu2byDVTjKiDSbTCxXMy75D53OgE6TKJB9fI3FDFUyT6Nbb06FFJuIgfuunQmRg1-TLDhNyg_a5K1kZelnkDFXqVx6uOfnYfj4Dh7TJHcUZjSHd1ofAN9lJqB_26PHFJhwuPHjEtODE7KdsScF25SxGlhqutL8QeXxzEzXgdqifEqCJBh7NX_s"/>
+</div>
+<span class="text-sm font-medium">Prof. Sarah Jenkins</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-xs">3</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-medium">Tue / Thu</span>
+<span class="text-xs text-slate-500">11:00 AM - 12:30 PM</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                                            Active
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors rounded-lg hover:bg-primary/10" title="Edit">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 transition-colors rounded-lg hover:bg-red-500/10" title="Delete">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center font-bold">H</div>
+<div>
+<div class="font-bold text-slate-900 dark:text-slate-100">World History</div>
+<div class="text-xs text-slate-500">HIST-105</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+<img alt="Teacher profile" class="w-full h-full object-cover" data-alt="Portrait of male professor avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDynBaADfL4zNl6-9RQFKyeXsJg_aPsqoNPcg9kdGzrl77oFJeyP1PyUQIW3fJyIu_k3QAO_feGb5XQwNI9_crR8TXaUwH-GogGw4HzX71BEiYe0ZCQO7EBx7xn-npNK8kqw_qyqhY6WqiZSFCo0dYwbqnPdbb6Bl3Of6L6RWKg4aganpz25PnrEDqSP96q-ByCTtiNKswyKKQnA9cKG04RHUuzS5FrflXkm06goj_kuODXsj-6n1pOPEw4TGU1p6wC6WaT4aMGGqI"/>
+</div>
+<span class="text-sm font-medium">James Wilson</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-xs">2</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-medium">Friday</span>
+<span class="text-xs text-slate-500">10:00 AM - 12:00 PM</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400">
+                                            Inactive
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors rounded-lg hover:bg-primary/10" title="Edit">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 transition-colors rounded-lg hover:bg-red-500/10" title="Delete">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 flex items-center justify-center font-bold">C</div>
+<div>
+<div class="font-bold text-slate-900 dark:text-slate-100">Computer Science</div>
+<div class="text-xs text-slate-500">CS-301</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+<img alt="Teacher profile" class="w-full h-full object-cover" data-alt="Portrait of female teacher avatar with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9XEUyCUzdD5vD5uujWolC9DMloBe15ngjANNqyktoifqpC9pdtFGRW4suRPi56MW1tBUaEM7ky3eQWvSZMt8irxLTf7GhAZ-elfgymJmbKc3yEtJZy72CuHVfL1TASKPKXd7x2OMk-jEbX_PTMPNP1JC98cVVyRdjhpZeKgN3MWmD1AFPzLQRKPFHEqRpyhANQnAdwyoUlJnwUmOu9K32ZWIMvSzi_woE-DnmQnWY1pebL52m98espNrp17NS8_RQ1U51UWQRo8k"/>
+</div>
+<span class="text-sm font-medium">Linda Chen</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-xs">4</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-medium">Mon / Wed</span>
+<span class="text-xs text-slate-500">02:00 PM - 03:30 PM</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                                            Active
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors rounded-lg hover:bg-primary/10" title="Edit">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 transition-colors rounded-lg hover:bg-red-500/10" title="Delete">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-900/30 border-t border-primary/5 flex items-center justify-between">
+<span class="text-xs text-slate-500 font-medium tracking-wide">Showing 1 to 4 of 42 subjects</span>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded hover:bg-primary/10 text-slate-400">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-3 py-1 rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="px-3 py-1 rounded hover:bg-primary/10 text-slate-600 dark:text-slate-400 text-xs font-bold">2</button>
+<button class="px-3 py-1 rounded hover:bg-primary/10 text-slate-600 dark:text-slate-400 text-xs font-bold">3</button>
+<button class="p-1 rounded hover:bg-primary/10 text-slate-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Action Button for mobile -->
+<button class="fixed bottom-6 right-6 md:hidden w-14 h-14 bg-primary rounded-full text-white shadow-2xl flex items-center justify-center z-20">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>
+<script type="module" src="./manage.js"></script>

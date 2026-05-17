@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+<div class="bg-white p-8 rounded-lg shadow w-[400px]">
+
+  <h2 class="text-2xl font-bold mb-6 text-center">Sign Up</h2>
+
+  <!-- FULL NAME -->
+  <input name="fullname" type="text" placeholder="Full name"
+    class="w-full mb-4 p-3 border rounded" />
+
+  <!-- EMAIL -->
+  <input name="username" type="text" placeholder="Email"
+    class="w-full mb-4 p-3 border rounded" />
+
+  <!-- PASSWORD -->
+  <input name="password" type="password" placeholder="Password"
+    class="w-full mb-4 p-3 border rounded" />
+
+  <!-- CONFIRM -->
+  <input name="confirmPassword" type="password" placeholder="Confirm password"
+    class="w-full mb-4 p-3 border rounded" />
+
+  <!-- TERMS -->
+  <label class="flex items-center gap-2 mb-4">
+    <input id="terms" type="checkbox">
+    <span class="text-sm">Agree terms</span>
+  </label>
+
+  <!-- BUTTON -->
+  <button id="signup-btn"
+    class="w-full bg-blue-500 text-white p-3 rounded">
+    Sign Up
+  </button>
+<a href="login.html">
+  <button class="w-full bg-green-500 text-white p-3 rounded mt-3">
+    Go to Login
+  </button>
+  
+
+</a>
+<!-- GOOGLE SIGN IN -->
+<button id="google-btn"
+  class="w-full bg-red-500 text-white p-3 rounded mt-3">
+  Continue with Google
+</button>
+</div>
+
+<script type="module" src="./js/signup.js"></script>
+
+</body>
+</html>
